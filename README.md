@@ -44,6 +44,14 @@ ClusterS2DAuditor est un outil d'audit complet pour clusters Windows Server avec
 - **Compilateur** : Visual Studio 2019/2022 avec SDK Windows 10+
 
 
+# 🚀 Vérifier que vous êtes sur un nœud de cluster
+
+# 🚀 Vérifier le service Cluster
+
+# 🚀 Démarrer si nécessaire
+
+# 🚀 Vérifier Storage Spaces Direct
+
 ## Compilation
 
 1. Ouvrez **Developer Command Prompt for VS**
@@ -62,13 +70,21 @@ Le script compile avec :
 - Libs : `wbemuuid.lib`, `ole32.lib`, `oleaut32.lib`, `comctl32.lib`
 
 
-# 🚀 Vérifier que vous êtes sur un nœud de cluster
+# 🚀 Sur chaque nœud: Installer les fonctionnalités
 
-# 🚀 Vérifier le service Cluster
+# 🚀 Sur le premier nœud: Tester le cluster
 
-# 🚀 Démarrer si nécessaire
+# 🚀 Créer le cluster
 
-# 🚀 Vérifier Storage Spaces Direct
+# 🚀 Configurer un témoin cloud (recommandé pour tests)
+
+# 🚀 Activer Storage Spaces Direct
+
+# 🚀 Vérifier les adaptateurs réseau
+
+# 🚀 Activer RDMA si supporté
+
+# 🚀 Vérifier SMB Multichannel
 
 ## 🚀 Utilisation
 
@@ -152,22 +168,6 @@ L'interface affiche une ListView avec les colonnes suivantes :
 | `RDMA: Non détecté` | Pas d'adaptateurs RDMA | Performance réduite, envisager ajout RDMA |
 
 
-# 🚀 Sur chaque nœud: Installer les fonctionnalités
-
-# 🚀 Sur le premier nœud: Tester le cluster
-
-# 🚀 Créer le cluster
-
-# 🚀 Configurer un témoin cloud (recommandé pour tests)
-
-# 🚀 Activer Storage Spaces Direct
-
-# 🚀 Vérifier les adaptateurs réseau
-
-# 🚀 Activer RDMA si supporté
-
-# 🚀 Vérifier SMB Multichannel
-
 ## Environnement LAB-CONTROLLED
 
 **AVERTISSEMENT** : Cet outil est destiné **uniquement** aux environnements de test, développement et audit interne.
@@ -224,21 +224,6 @@ Format :
 ```
 
 
-## Limitations techniques
-
-1. **Fallback PowerShell** : L'outil utilise PowerShell pour TOUTES les opérations. Une version native avec `clusapi.lib` serait plus performante mais plus complexe.
-
-2. **Timeout PowerShell** : Les commandes ont un timeout de 30 secondes. Sur des clusters très chargés ou avec latence réseau, cela peut être insuffisant.
-
-3. **Parsing simplifié** : L'analyse de la sortie PowerShell est basique (recherche de mots-clés). Un parsing XML via `-OutputFormat` serait plus robuste.
-
-4. **RDMA** : La détection RDMA compte les adaptateurs mais ne vérifie pas leur utilisation effective par SMB Direct.
-
-5. **Performances** : L'exécution de multiples commandes PowerShell est lente. L'audit d'un cluster de 16 nœuds peut prendre 1-2 minutes.
-
-6. **Permissions** : Nécessite l'exécution locale sur un nœud. L'audit distant nécessiterait WinRM et CredSSP.
-
-
 # 🚀 Vérifier le nom du cluster
 
 # 🚀 Si erreur, vérifier le service
@@ -260,6 +245,39 @@ Format :
 # 🚀 Vérifier la résolution DNS
 
 # 🚀 Vérifier l'état du cluster
+
+## Limitations techniques
+
+1. **Fallback PowerShell** : L'outil utilise PowerShell pour TOUTES les opérations. Une version native avec `clusapi.lib` serait plus performante mais plus complexe.
+
+2. **Timeout PowerShell** : Les commandes ont un timeout de 30 secondes. Sur des clusters très chargés ou avec latence réseau, cela peut être insuffisant.
+
+3. **Parsing simplifié** : L'analyse de la sortie PowerShell est basique (recherche de mots-clés). Un parsing XML via `-OutputFormat` serait plus robuste.
+
+4. **RDMA** : La détection RDMA compte les adaptateurs mais ne vérifie pas leur utilisation effective par SMB Direct.
+
+5. **Performances** : L'exécution de multiples commandes PowerShell est lente. L'audit d'un cluster de 16 nœuds peut prendre 1-2 minutes.
+
+6. **Permissions** : Nécessite l'exécution locale sur un nœud. L'audit distant nécessiterait WinRM et CredSSP.
+
+
+# 🚀 Informations cluster
+
+# 🚀 Nœuds
+
+# 🚀 Volumes partagés
+
+# 🚀 Quorum
+
+# 🚀 Santé S2D
+
+# 🚀 Tâches de stockage
+
+# 🚀 Disques dégradés
+
+# 🚀 RDMA
+
+# 🚀 Test connectivité
 
 ## 🔧 Dépannage
 
@@ -325,24 +343,6 @@ Resolve-DnsName Node1
 Get-ClusterNode | Select Name, State
 ```
 
-
-# 🚀 Informations cluster
-
-# 🚀 Nœuds
-
-# 🚀 Volumes partagés
-
-# 🚀 Quorum
-
-# 🚀 Santé S2D
-
-# 🚀 Tâches de stockage
-
-# 🚀 Disques dégradés
-
-# 🚀 RDMA
-
-# 🚀 Test connectivité
 
 ## Commandes PowerShell utilisées
 
@@ -448,6 +448,14 @@ Outil distribué à des fins éducatives et de recherche. Usage commercial soumi
 **Développé avec expertise par Ayi NEDJIMI Consultants**
 *Infrastructure hyperconvergée et clusters haute disponibilité*
 
+
+- --
+
+<div align="center">
+
+**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+
+</div>
 
 ---
 
