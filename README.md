@@ -30,6 +30,14 @@ ClusterS2DAuditor est un outil d'audit complet pour clusters Windows Server avec
 - **Logging détaillé** : Traçabilité dans %TEMP%
 
 
+# 🚀 Vérifier que vous êtes sur un nœud de cluster
+
+# 🚀 Vérifier le service Cluster
+
+# 🚀 Démarrer si nécessaire
+
+# 🚀 Vérifier Storage Spaces Direct
+
 ## 📌 Prérequis
 
 - **OS** : Windows Server 2016+ (avec Failover Clustering et S2D)
@@ -44,13 +52,21 @@ ClusterS2DAuditor est un outil d'audit complet pour clusters Windows Server avec
 - **Compilateur** : Visual Studio 2019/2022 avec SDK Windows 10+
 
 
-# 🚀 Vérifier que vous êtes sur un nœud de cluster
+# 🚀 Sur chaque nœud: Installer les fonctionnalités
 
-# 🚀 Vérifier le service Cluster
+# 🚀 Sur le premier nœud: Tester le cluster
 
-# 🚀 Démarrer si nécessaire
+# 🚀 Créer le cluster
 
-# 🚀 Vérifier Storage Spaces Direct
+# 🚀 Configurer un témoin cloud (recommandé pour tests)
+
+# 🚀 Activer Storage Spaces Direct
+
+# 🚀 Vérifier les adaptateurs réseau
+
+# 🚀 Activer RDMA si supporté
+
+# 🚀 Vérifier SMB Multichannel
 
 ## Compilation
 
@@ -69,22 +85,6 @@ Le script compile avec :
 - `/D _WIN32_DCOM` : Support COM/WMI
 - Libs : `wbemuuid.lib`, `ole32.lib`, `oleaut32.lib`, `comctl32.lib`
 
-
-# 🚀 Sur chaque nœud: Installer les fonctionnalités
-
-# 🚀 Sur le premier nœud: Tester le cluster
-
-# 🚀 Créer le cluster
-
-# 🚀 Configurer un témoin cloud (recommandé pour tests)
-
-# 🚀 Activer Storage Spaces Direct
-
-# 🚀 Vérifier les adaptateurs réseau
-
-# 🚀 Activer RDMA si supporté
-
-# 🚀 Vérifier SMB Multichannel
 
 ## 🚀 Utilisation
 
@@ -205,25 +205,6 @@ Get-SmbClientConfiguration | Select EnableMultiChannel
 ```
 
 
-## Fichiers de log
-
-Emplacement :
-```
-%TEMP%\WinTools_ClusterS2DAuditor_log.txt
-```
-
-Format :
-```
-2025-01-15 15:30:45 - === Démarrage de ClusterS2DAuditor ===
-2025-01-15 15:30:46 - Début de l'audit via PowerShell
-2025-01-15 15:30:48 - Cluster détecté: TestCluster
-2025-01-15 15:30:50 - Audit terminé: 3 nœud(s)
-2025-01-15 15:31:15 - Connectivité OK: Node1
-2025-01-15 15:31:16 - Connectivité OK: Node2
-2025-01-15 15:31:17 - Connectivité OK: Node3
-```
-
-
 # 🚀 Vérifier le nom du cluster
 
 # 🚀 Si erreur, vérifier le service
@@ -246,19 +227,23 @@ Format :
 
 # 🚀 Vérifier l'état du cluster
 
-## Limitations techniques
+## Fichiers de log
 
-1. **Fallback PowerShell** : L'outil utilise PowerShell pour TOUTES les opérations. Une version native avec `clusapi.lib` serait plus performante mais plus complexe.
+Emplacement :
+```
+%TEMP%\WinTools_ClusterS2DAuditor_log.txt
+```
 
-2. **Timeout PowerShell** : Les commandes ont un timeout de 30 secondes. Sur des clusters très chargés ou avec latence réseau, cela peut être insuffisant.
-
-3. **Parsing simplifié** : L'analyse de la sortie PowerShell est basique (recherche de mots-clés). Un parsing XML via `-OutputFormat` serait plus robuste.
-
-4. **RDMA** : La détection RDMA compte les adaptateurs mais ne vérifie pas leur utilisation effective par SMB Direct.
-
-5. **Performances** : L'exécution de multiples commandes PowerShell est lente. L'audit d'un cluster de 16 nœuds peut prendre 1-2 minutes.
-
-6. **Permissions** : Nécessite l'exécution locale sur un nœud. L'audit distant nécessiterait WinRM et CredSSP.
+Format :
+```
+2025-01-15 15:30:45 - === Démarrage de ClusterS2DAuditor ===
+2025-01-15 15:30:46 - Début de l'audit via PowerShell
+2025-01-15 15:30:48 - Cluster détecté: TestCluster
+2025-01-15 15:30:50 - Audit terminé: 3 nœud(s)
+2025-01-15 15:31:15 - Connectivité OK: Node1
+2025-01-15 15:31:16 - Connectivité OK: Node2
+2025-01-15 15:31:17 - Connectivité OK: Node3
+```
 
 
 # 🚀 Informations cluster
@@ -278,6 +263,21 @@ Format :
 # 🚀 RDMA
 
 # 🚀 Test connectivité
+
+## Limitations techniques
+
+1. **Fallback PowerShell** : L'outil utilise PowerShell pour TOUTES les opérations. Une version native avec `clusapi.lib` serait plus performante mais plus complexe.
+
+2. **Timeout PowerShell** : Les commandes ont un timeout de 30 secondes. Sur des clusters très chargés ou avec latence réseau, cela peut être insuffisant.
+
+3. **Parsing simplifié** : L'analyse de la sortie PowerShell est basique (recherche de mots-clés). Un parsing XML via `-OutputFormat` serait plus robuste.
+
+4. **RDMA** : La détection RDMA compte les adaptateurs mais ne vérifie pas leur utilisation effective par SMB Direct.
+
+5. **Performances** : L'exécution de multiples commandes PowerShell est lente. L'audit d'un cluster de 16 nœuds peut prendre 1-2 minutes.
+
+6. **Permissions** : Nécessite l'exécution locale sur un nœud. L'audit distant nécessiterait WinRM et CredSSP.
+
 
 ## 🔧 Dépannage
 
@@ -448,6 +448,14 @@ Outil distribué à des fins éducatives et de recherche. Usage commercial soumi
 **Développé avec expertise par Ayi NEDJIMI Consultants**
 *Infrastructure hyperconvergée et clusters haute disponibilité*
 
+
+- --
+
+<div align="center">
+
+**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+
+</div>
 
 - --
 
