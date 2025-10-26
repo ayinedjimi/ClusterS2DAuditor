@@ -4,6 +4,14 @@
 **Développé par**: Ayi NEDJIMI Consultants
 **Version**: 1.0
 
+# 🚀 Vérifier que vous êtes sur un nœud de cluster
+
+# 🚀 Vérifier le service Cluster
+
+# 🚀 Démarrer si nécessaire
+
+# 🚀 Vérifier Storage Spaces Direct
+
 ## 📋 Description
 
 ClusterS2DAuditor est un outil d'audit complet pour clusters Windows Server avec Storage Spaces Direct (S2D). Il vérifie la santé du cluster, l'état des nœuds, la configuration du quorum, les volumes partagés (CSV), et détecte les alertes S2D (disques dégradés, tâches de réparation/rééquilibrage). L'outil utilise PowerShell pour interroger les cmdlets FailoverClusters et Storage.
@@ -30,28 +38,6 @@ ClusterS2DAuditor est un outil d'audit complet pour clusters Windows Server avec
 - **Logging détaillé** : Traçabilité dans %TEMP%
 
 
-# 🚀 Vérifier que vous êtes sur un nœud de cluster
-
-# 🚀 Vérifier le service Cluster
-
-# 🚀 Démarrer si nécessaire
-
-# 🚀 Vérifier Storage Spaces Direct
-
-## 📌 Prérequis
-
-- **OS** : Windows Server 2016+ (avec Failover Clustering et S2D)
-- **Rôle** :
-  - Failover Clustering installé
-  - Storage Spaces Direct activé (optionnel mais recommandé)
-- **Privilèges** :
-  - Administrateur local
-  - Membre du groupe Cluster Administrators
-- **Accès** : Doit être exécuté sur un nœud du cluster
-- **PowerShell** : Version 5.1+ avec modules FailoverClusters et Storage
-- **Compilateur** : Visual Studio 2019/2022 avec SDK Windows 10+
-
-
 # 🚀 Sur chaque nœud: Installer les fonctionnalités
 
 # 🚀 Sur le premier nœud: Tester le cluster
@@ -67,6 +53,20 @@ ClusterS2DAuditor est un outil d'audit complet pour clusters Windows Server avec
 # 🚀 Activer RDMA si supporté
 
 # 🚀 Vérifier SMB Multichannel
+
+## 📌 Prérequis
+
+- **OS** : Windows Server 2016+ (avec Failover Clustering et S2D)
+- **Rôle** :
+  - Failover Clustering installé
+  - Storage Spaces Direct activé (optionnel mais recommandé)
+- **Privilèges** :
+  - Administrateur local
+  - Membre du groupe Cluster Administrators
+- **Accès** : Doit être exécuté sur un nœud du cluster
+- **PowerShell** : Version 5.1+ avec modules FailoverClusters et Storage
+- **Compilateur** : Visual Studio 2019/2022 avec SDK Windows 10+
+
 
 ## Compilation
 
@@ -168,6 +168,28 @@ L'interface affiche une ListView avec les colonnes suivantes :
 | `RDMA: Non détecté` | Pas d'adaptateurs RDMA | Performance réduite, envisager ajout RDMA |
 
 
+# 🚀 Vérifier le nom du cluster
+
+# 🚀 Si erreur, vérifier le service
+
+# 🚀 Vérifier l'appartenance au groupe
+
+# 🚀 Lister manuellement les nœuds
+
+# 🚀 Vérifier l'état du cluster
+
+# 🚀 Vérifier S2D
+
+# 🚀 Si non activé
+
+# 🚀 Vérifier le pool
+
+# 🚀 Tester manuellement
+
+# 🚀 Vérifier la résolution DNS
+
+# 🚀 Vérifier l'état du cluster
+
 ## Environnement LAB-CONTROLLED
 
 **AVERTISSEMENT** : Cet outil est destiné **uniquement** aux environnements de test, développement et audit interne.
@@ -205,27 +227,23 @@ Get-SmbClientConfiguration | Select EnableMultiChannel
 ```
 
 
-# 🚀 Vérifier le nom du cluster
+# 🚀 Informations cluster
 
-# 🚀 Si erreur, vérifier le service
+# 🚀 Nœuds
 
-# 🚀 Vérifier l'appartenance au groupe
+# 🚀 Volumes partagés
 
-# 🚀 Lister manuellement les nœuds
+# 🚀 Quorum
 
-# 🚀 Vérifier l'état du cluster
+# 🚀 Santé S2D
 
-# 🚀 Vérifier S2D
+# 🚀 Tâches de stockage
 
-# 🚀 Si non activé
+# 🚀 Disques dégradés
 
-# 🚀 Vérifier le pool
+# 🚀 RDMA
 
-# 🚀 Tester manuellement
-
-# 🚀 Vérifier la résolution DNS
-
-# 🚀 Vérifier l'état du cluster
+# 🚀 Test connectivité
 
 ## Fichiers de log
 
@@ -245,24 +263,6 @@ Format :
 2025-01-15 15:31:17 - Connectivité OK: Node3
 ```
 
-
-# 🚀 Informations cluster
-
-# 🚀 Nœuds
-
-# 🚀 Volumes partagés
-
-# 🚀 Quorum
-
-# 🚀 Santé S2D
-
-# 🚀 Tâches de stockage
-
-# 🚀 Disques dégradés
-
-# 🚀 RDMA
-
-# 🚀 Test connectivité
 
 ## Limitations techniques
 
@@ -448,6 +448,14 @@ Outil distribué à des fins éducatives et de recherche. Usage commercial soumi
 **Développé avec expertise par Ayi NEDJIMI Consultants**
 *Infrastructure hyperconvergée et clusters haute disponibilité*
 
+
+- --
+
+<div align="center">
+
+**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+
+</div>
 
 - --
 
