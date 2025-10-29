@@ -6,11 +6,31 @@
 
 # 🚀 Vérifier que vous êtes sur un nœud de cluster
 
+
 # 🚀 Vérifier le service Cluster
+
 
 # 🚀 Démarrer si nécessaire
 
+
 # 🚀 Vérifier Storage Spaces Direct
+
+
+# 🚀 Sur chaque nœud: Installer les fonctionnalités
+
+# 🚀 Sur le premier nœud: Tester le cluster
+
+# 🚀 Créer le cluster
+
+# 🚀 Configurer un témoin cloud (recommandé pour tests)
+
+# 🚀 Activer Storage Spaces Direct
+
+# 🚀 Vérifier les adaptateurs réseau
+
+# 🚀 Activer RDMA si supporté
+
+# 🚀 Vérifier SMB Multichannel
 
 ## 📋 Description
 
@@ -37,22 +57,6 @@ ClusterS2DAuditor est un outil d'audit complet pour clusters Windows Server avec
 - **Export CSV UTF-8** : Rapport d'audit complet
 - **Logging détaillé** : Traçabilité dans %TEMP%
 
-
-# 🚀 Sur chaque nœud: Installer les fonctionnalités
-
-# 🚀 Sur le premier nœud: Tester le cluster
-
-# 🚀 Créer le cluster
-
-# 🚀 Configurer un témoin cloud (recommandé pour tests)
-
-# 🚀 Activer Storage Spaces Direct
-
-# 🚀 Vérifier les adaptateurs réseau
-
-# 🚀 Activer RDMA si supporté
-
-# 🚀 Vérifier SMB Multichannel
 
 ## 📌 Prérequis
 
@@ -85,6 +89,28 @@ Le script compile avec :
 - `/D _WIN32_DCOM` : Support COM/WMI
 - Libs : `wbemuuid.lib`, `ole32.lib`, `oleaut32.lib`, `comctl32.lib`
 
+
+# 🚀 Vérifier le nom du cluster
+
+# 🚀 Si erreur, vérifier le service
+
+# 🚀 Vérifier l'appartenance au groupe
+
+# 🚀 Lister manuellement les nœuds
+
+# 🚀 Vérifier l'état du cluster
+
+# 🚀 Vérifier S2D
+
+# 🚀 Si non activé
+
+# 🚀 Vérifier le pool
+
+# 🚀 Tester manuellement
+
+# 🚀 Vérifier la résolution DNS
+
+# 🚀 Vérifier l'état du cluster
 
 ## 🚀 Utilisation
 
@@ -168,27 +194,23 @@ L'interface affiche une ListView avec les colonnes suivantes :
 | `RDMA: Non détecté` | Pas d'adaptateurs RDMA | Performance réduite, envisager ajout RDMA |
 
 
-# 🚀 Vérifier le nom du cluster
+# 🚀 Informations cluster
 
-# 🚀 Si erreur, vérifier le service
+# 🚀 Nœuds
 
-# 🚀 Vérifier l'appartenance au groupe
+# 🚀 Volumes partagés
 
-# 🚀 Lister manuellement les nœuds
+# 🚀 Quorum
 
-# 🚀 Vérifier l'état du cluster
+# 🚀 Santé S2D
 
-# 🚀 Vérifier S2D
+# 🚀 Tâches de stockage
 
-# 🚀 Si non activé
+# 🚀 Disques dégradés
 
-# 🚀 Vérifier le pool
+# 🚀 RDMA
 
-# 🚀 Tester manuellement
-
-# 🚀 Vérifier la résolution DNS
-
-# 🚀 Vérifier l'état du cluster
+# 🚀 Test connectivité
 
 ## Environnement LAB-CONTROLLED
 
@@ -226,24 +248,6 @@ Enable-NetAdapterRdma -Name "Ethernet 2"
 Get-SmbClientConfiguration | Select EnableMultiChannel
 ```
 
-
-# 🚀 Informations cluster
-
-# 🚀 Nœuds
-
-# 🚀 Volumes partagés
-
-# 🚀 Quorum
-
-# 🚀 Santé S2D
-
-# 🚀 Tâches de stockage
-
-# 🚀 Disques dégradés
-
-# 🚀 RDMA
-
-# 🚀 Test connectivité
 
 ## Fichiers de log
 
@@ -448,6 +452,14 @@ Outil distribué à des fins éducatives et de recherche. Usage commercial soumi
 **Développé avec expertise par Ayi NEDJIMI Consultants**
 *Infrastructure hyperconvergée et clusters haute disponibilité*
 
+
+- --
+
+<div align="center">
+
+**⭐ Si ce projet vous plaît, n'oubliez pas de lui donner une étoile ! ⭐**
+
+</div>
 
 - --
 
